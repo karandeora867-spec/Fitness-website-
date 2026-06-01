@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home Workout Pro</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#121212;
+color:white;
+}
+
+header{
+background:linear-gradient(135deg,#ff6600,#ff0000);
+text-align:center;
+padding:50px 20px;
+}
+
+section{
+padding:20px;
+max-width:1000px;
+margin:auto;
+}
+
+.card{
+background:#222;
+padding:20px;
+margin:20px 0;
+border-radius:15px;
+}
+
+h2{
+color:#ff6600;
+margin-bottom:15px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:8px;
+}
+
+button{
+background:#ff6600;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:8px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+background:#ff8800;
+}
+
+iframe{
+width:100%;
+height:300px;
+border:none;
+border-radius:10px;
+margin-top:10px;
+}
+
+ul{
+padding-left:20px;
+}
+
+#result{
+margin-top:10px;
+font-size:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🏠 Home Workout Pro</h1>
+<p>Build Strong Abs & Arms At Home</p>
+</header>
+
+<section class="card">
+<h2>User Login</h2>
+
+<input type="text" id="username"
+placeholder="Enter Username">
+
+<button onclick="login()">
+Login
+</button>
+
+<p id="welcome"></p>
+</section>
+
+<section>
+
+<h2>🔥 Abs Exercises</h2>
+
+<div class="card">
+<h3>Crunches</h3>
+<p>Lie down and lift shoulders toward knees.</p>
+<button onclick="saveWorkout('Crunches')">
+Save Workout
+</button>
+
+<iframe
+src="https://www.youtube.com/embed/Xyd_fa5zoEU">
+</iframe>
+</div>
+
+<div class="card">
+<h3>Plank</h3>
+<p>Keep your body straight and hold.</p>
+
+<button onclick="saveWorkout('Plank')">
+Save Workout
+</button>
+
+<iframe
+src="https://www.youtube.com/embed/pSHjTRCQxIw">
+</iframe>
+</div>
+
+<div class="card">
+<h3>Leg Raises</h3>
+<p>Raise legs while lying flat.</p>
+
+<button onclick="saveWorkout('Leg Raises')">
+Save Workout
+</button>
+</div>
+
+<h2>💪 Arm Exercises</h2>
+
+<div class="card">
+<h3>Push Ups</h3>
+<p>Classic bodyweight arm workout.</p>
+
+<button onclick="saveWorkout('Push Ups')">
+Save Workout
+</button>
+
+<iframe
+src="https://www.youtube.com/embed/IODxDxX7oi4">
+</iframe>
+</div>
+
+<div class="card">
+<h3>Diamond Push Ups</h3>
+<p>Targets triceps heavily.</p>
+
+<button onclick="saveWorkout('Diamond Push Ups')">
+Save Workout
+</button>
+</div>
+
+<div class="card">
+<h3>Chair Dips</h3>
+<p>Use a chair for tricep training.</p>
+
+<button onclick="saveWorkout('Chair Dips')">
+Save Workout
+</button>
+</div>
+
+</section>
+
+<section class="card">
+
+<h2>📊 BMI Calculator</h2>
+
+<input type="number"
+id="height"
+placeholder="Height (cm)">
+
+<input type="number"
+id="weight"
+placeholder="Weight (kg)">
+
+<button onclick="calculateBMI()">
+Calculate BMI
+</button>
+
+<div id="result"></div>
+
+</section>
+
+<section class="card">
+
+<h2>📋 Saved Workouts</h2>
+
+<button onclick="showWorkouts()">
+Show Saved Workouts
+</button>
+
+<ul id="savedList"></ul>
+
+</section>
+
+<section class="card">
+
+<h2>🔥 30 Day Challenge</h2>
+
+<h3>Days 1 - 10</h3>
+<ul>
+<li>20 Push Ups</li>
+<li>20 Crunches</li>
+<li>30 Second Plank</li>
+</ul>
+
+<h3>Days 11 - 20</h3>
+<ul>
+<li>30 Push Ups</li>
+<li>30 Crunches</li>
+<li>45 Second Plank</li>
+</ul>
+
+<h3>Days 21 - 30</h3>
+<ul>
+<li>40 Push Ups</li>
+<li>40 Crunches</li>
+<li>60 Second Plank</li>
+</ul>
+
+</section>
+
+<script>
+
+function login(){
+
+let user =
+document.getElementById("username").value;
+
+localStorage.setItem("user",user);
+
+document.getElementById("welcome").innerHTML =
+"Welcome " + user + " 💪";
+}
+
+window.onload = function(){
+
+let user =
+localStorage.getItem("user");
+
+if(user){
+document.getElementById("welcome").innerHTML =
+"Welcome Back " + user + " 💪";
+}
+}
+
+function saveWorkout(workout){
+
+let workouts =
+JSON.parse(localStorage.getItem("workouts"))
+|| [];
+
+workouts.push(workout);
+
+localStorage.setItem(
+"workouts",
+JSON.stringify(workouts)
+);
+
+alert(workout + " Saved!");
+}
+
+function showWorkouts(){
+
+let workouts =
+JSON.parse(localStorage.getItem("workouts"))
+|| [];
+
+let list =
+document.getElementById("savedList");
+
+list.innerHTML = "";
+
+workouts.forEach(item=>{
+
+let li =
+document.createElement("li");
+
+li.innerText = item;
+
+list.appendChild(li);
+
+});
+}
+
+function calculateBMI(){
+
+let h =
+document.getElementById("height").value/100;
+
+let w =
+document.getElementById("weight").value;
+
+if(h && w){
+
+let bmi =
+(w/(h*h)).toFixed(1);
+
+document.getElementById("result").innerHTML =
+"Your BMI: " + bmi;
+}
+}
+
+</script>
+
+</body>
+</html>
